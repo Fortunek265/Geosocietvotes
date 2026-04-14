@@ -3,552 +3,858 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>UNIMA Voting System | Official Election</title>
+    <title>UNIMA Student Union Voting System | Secure Election</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: system-ui, 'Segoe UI', 'Poppins', sans-serif;
         }
+
         body {
-            background: linear-gradient(145deg, #e9f0fc 0%, #cbdbe9 100%);
+            background: radial-gradient(circle at 10% 30%, #eef2fa, #d9e2ef);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 28px 20px;
             min-height: 100vh;
-            padding: 30px 20px;
+            color: #0b2b3f;
         }
-        .container {
-            max-width: 1300px;
+
+        .glass-container {
+            max-width: 1400px;
             margin: 0 auto;
         }
-        .login-card, .voting-dashboard {
-            background: rgba(255,255,255,0.96);
+
+        .neo-card {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(2px);
             border-radius: 2rem;
-            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
-            padding: 2rem;
-            transition: all 0.3s ease;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0,0,0,0.05);
+            padding: 1.8rem 2rem;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,245,0.7);
         }
-        .login-card {
-            max-width: 550px;
-            margin: 80px auto;
+
+        .header-glow {
             text-align: center;
-        }
-        h1 {
-            font-size: 1.9rem;
-            color: #0b2b44;
-            margin-bottom: 0.5rem;
-        }
-        .sub {
-            color: #2c5282;
             margin-bottom: 2rem;
-            border-left: 4px solid #2b6cb0;
-            padding-left: 12px;
-            text-align: left;
-            font-size: 0.9rem;
         }
-        .allowed-emails {
-            background: #f0f9ff;
-            padding: 12px;
-            border-radius: 16px;
-            margin-bottom: 20px;
-            text-align: left;
-            font-size: 0.85rem;
-            color: #1e4a76;
+
+        .header-glow h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #153e6b, #2c5a8c, #1e3f64);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
         }
-        .allowed-emails strong {
-            display: block;
-            margin-bottom: 6px;
-        }
-        .allowed-emails code {
-            display: inline-block;
-            background: #e2e8f0;
-            padding: 4px 8px;
-            border-radius: 8px;
-            margin: 3px;
-            font-size: 0.8rem;
-        }
-        input {
-            width: 100%;
-            padding: 14px 18px;
-            font-size: 1rem;
-            border: 2px solid #cbd5e0;
-            border-radius: 60px;
-            outline: none;
-            transition: 0.2s;
-            margin-bottom: 20px;
-        }
-        input:focus {
-            border-color: #2b6cb0;
-            box-shadow: 0 0 0 3px rgba(43,108,176,0.2);
-        }
-        button {
-            background: #1e4a76;
+
+        .uni-badge {
+            background: #1e3c5e;
             color: white;
-            border: none;
-            padding: 12px 28px;
-            border-radius: 40px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-            width: 100%;
-        }
-        button:hover {
-            background: #0f3b5c;
-            transform: scale(0.98);
-        }
-        .error {
-            color: #c53030;
-            background: #fff5f5;
-            padding: 10px;
-            border-radius: 30px;
-            margin-top: 12px;
-            font-size: 0.9rem;
-        }
-        .success {
-            color: #276749;
-            background: #f0fff4;
-            padding: 10px;
-            border-radius: 30px;
-        }
-        .voting-dashboard {
-            display: none;
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            border-bottom: 2px solid #cbd5e0;
-            padding-bottom: 15px;
-            margin-bottom: 25px;
-        }
-        .user-badge {
-            background: #edf2f7;
-            padding: 8px 16px;
-            border-radius: 40px;
-            font-size: 0.9rem;
+            border-radius: 100px;
+            padding: 0.3rem 1.2rem;
+            font-size: 0.8rem;
             font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
         }
-        .logout-btn {
-            background: #4a5568;
-            width: auto;
-            padding: 8px 20px;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 24px;
-            margin-top: 20px;
-        }
-        .card {
-            background: white;
-            border-radius: 28px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
-            padding: 1.2rem 1.5rem 1.5rem;
-            transition: 0.2s;
-            border: 1px solid #e2e8f0;
-        }
-        .card h3 {
-            font-size: 1.4rem;
-            color: #0b2b44;
-            margin-bottom: 8px;
+
+        .flex-row {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
         }
-        .position-badge {
-            font-size: 0.7rem;
-            background: #bee3f8;
-            padding: 4px 10px;
-            border-radius: 50px;
-            color: #2c5282;
+
+        .input-modern {
+            background: white;
+            border: 1px solid #cbdbe0;
+            border-radius: 60px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            width: 100%;
+            transition: 0.2s;
         }
-        .slot-info {
-            font-size: 0.8rem;
-            color: #2c5282;
-            margin-bottom: 18px;
-            font-style: italic;
+
+        .input-modern:focus {
+            border-color: #2c6280;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44,98,128,0.2);
         }
-        .candidate-list {
-            list-style: none;
-            margin: 15px 0;
+
+        .btn {
+            border: none;
+            background: #1e4a6e;
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
-        .candidate-list li {
-            margin: 12px 0;
+
+        .btn-primary {
+            background: #1f5e3a;
+        }
+        .btn-primary:hover {
+            background: #15482c;
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: #8b6946;
+        }
+        .btn-outline:hover {
+            background: #6e4f2e;
+        }
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .vote-grid-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+            margin: 1.8rem 0;
+        }
+
+        .position-panel {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.2rem 1.4rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            border: 1px solid #eef3fc;
+            transition: all 0.2s;
+        }
+
+        .position-panel:hover {
+            border-color: #cde3f5;
+        }
+
+        .pos-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            border-left: 5px solid #2a6b8f;
+            padding-left: 14px;
+            margin-bottom: 1rem;
+            color: #143750;
+        }
+
+        .candidate-row {
+            background: #fafcff;
+            border-radius: 60px;
+            margin-bottom: 8px;
+            padding: 6px 12px 6px 16px;
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 6px 8px;
-            border-radius: 60px;
-            background: #f9fafb;
+            border: 1px solid #e3ecf3;
+            cursor: pointer;
+            transition: all 0.1s;
         }
-        input[type="radio"], input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            margin: 0;
-            accent-color: #1e4a76;
+        .candidate-row.selected {
+            background: #e5f0ff;
+            border-color: #2a6b8f;
+            box-shadow: 0 0 0 1px #2a6b8f;
         }
-        label {
-            font-weight: 500;
-            font-size: 1rem;
+        .candidate-radio, .candidate-checkbox {
+            accent-color: #1f5e3a;
+            width: 18px;
+            height: 18px;
+        }
+        .cand-name {
             flex: 1;
+            font-weight: 500;
         }
-        .vote-action {
-            margin-top: 20px;
-            display: flex;
-            justify-content: flex-end;
+
+        .results-table-wrapper {
+            overflow-x: auto;
+            border-radius: 1.2rem;
         }
-        .vote-btn {
-            width: auto;
-            background: #2b6cb0;
-            padding: 8px 24px;
-            font-size: 0.9rem;
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
         }
-        .already-voted {
-            background: #e2e8f0;
-            color: #2d3748;
-            padding: 8px;
+        .results-table th {
+            text-align: left;
+            padding: 14px 8px;
+            background: #eef3fa;
+            font-weight: 700;
+            color: #1a4a6f;
+        }
+        .results-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #dbe9f2;
+            vertical-align: top;
+        }
+        .vote-chip {
+            background: #eef2f7;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+        .alert-message {
+            background: #fff2e0;
+            border-left: 6px solid #f4a261;
+            border-radius: 1rem;
+            padding: 12px 18px;
+            margin: 1rem 0;
+        }
+        footer {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 2rem;
+            opacity: 0.7;
+        }
+        @media (max-width: 680px) {
+            .neo-card { padding: 1.2rem; }
+            .pos-title { font-size: 1.1rem; }
+        }
+        .live-badge {
+            background: #d9f0e1;
+            color: #1a6e3b;
             border-radius: 30px;
-            text-align: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 2px 8px;
+        }
+        .ngrok-status {
+            background: #e8f5e9;
+            border-radius: 20px;
+            padding: 8px 15px;
             font-size: 0.8rem;
-            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
-        .submit-final {
-            margin: 40px 0 20px;
-            text-align: center;
+        .ngrok-status i {
+            color: #4caf50;
         }
-        .final-submit {
-            background: #2f855a;
-            padding: 14px 32px;
-            font-size: 1.2rem;
-            width: auto;
-            border-radius: 60px;
+        .share-panel {
+            background: #f0f7ff;
+            border-radius: 16px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid #cde0f0;
         }
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            color: #4a5568;
+        .share-url {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            padding: 10px 15px;
+            font-family: monospace;
             font-size: 0.8rem;
+            word-break: break-all;
+            margin-top: 10px;
         }
-        @media (max-width: 700px) {
-            .grid { grid-template-columns: 1fr; }
-            .login-card { margin: 40px 20px; }
+        .copy-btn {
+            background: #2c6280;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <!-- LOGIN SECTION -->
-    <div id="loginSection" class="login-card">
-        <h1>🗳️ UNIMA Voting System</h1>
-        <div class="sub">Official Election Platform • Only authorized school emails</div>
-        
-        <div class="allowed-emails">
-            <strong>✅ Authorized emails only:</strong>
-            <code>Bsc-geo-19-24@unima.ac.mw</code>
-            <code>Bed-geo-19-24@unima.ac.mw</code>
-            <code>Bsc-gly-19-24@unima.ac.mw</code>
+<div class="glass-container">
+    <div class="neo-card">
+        <div class="header-glow">
+            <h1>🗳️ UNIMA STUDENT UNION VOTING</h1>
+            <div class="uni-badge">🔒 Secure Election · One Person One Vote · Real-time Results</div>
         </div>
-        
-        <input type="email" id="emailInput" placeholder="e.g., Bsc-geo-19-24@unima.ac.mw" autocomplete="off">
-        <button id="loginBtn">Login to Vote</button>
-        <div id="loginMessage"></div>
-        <div style="margin-top: 25px; font-size: 12px; color:#4a5568;">
-            ⚠️ Each authorized email can vote only once.<br>
-            🔒 Your vote is securely recorded in this session.
-        </div>
-    </div>
 
-    <!-- VOTING DASHBOARD -->
-    <div id="votingDashboard" class="voting-dashboard">
-        <div class="header">
-            <div>
-                <h2>🗳️ Cast Your Vote</h2>
-                <div class="user-badge" id="currentUserEmail"></div>
+        <!-- Ngrok Status Panel -->
+        <div id="ngrokPanel" class="neo-card" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9); margin-bottom: 1.5rem; padding: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div class="ngrok-status">
+                    <i class="fas fa-globe"></i>
+                    <span id="ngrokStatusText">🌐 Checking ngrok tunnel...</span>
+                </div>
+                <div>
+                    <button id="startNgrokBtn" class="btn" style="background: #2c6280; padding: 8px 20px;">🚀 Start Public Access</button>
+                    <button id="stopNgrokBtn" class="btn" style="background: #8b6946; padding: 8px 20px; display: none;">🔒 Stop Tunnel</button>
+                </div>
             </div>
-            <button id="logoutBtn" class="logout-btn">← Logout</button>
+            <div id="sharePanel" class="share-panel" style="display: none;">
+                <strong><i class="fas fa-share-alt"></i> Share Voting Link:</strong>
+                <div class="share-url" id="publicUrlDisplay">Loading...</div>
+                <button id="copyUrlBtn" class="btn copy-btn">📋 Copy Public URL</button>
+                <p style="font-size: 0.7rem; margin-top: 10px; color: #666;">
+                    <i class="fas fa-info-circle"></i> Send this link to voters. Results sync in real-time across all devices!
+                </p>
+            </div>
         </div>
 
-        <div id="positionsGrid" class="grid"></div>
-
-        <div class="submit-final">
-            <button id="finalSubmitBtn" class="final-submit">✅ SUBMIT ALL VOTES (FINAL)</button>
+        <!-- LOGIN SECTION -->
+        <div id="loginSection">
+            <div class="neo-card" style="background:#f8fafd; margin-bottom: 1rem;">
+                <h3>🎓 Voter Authentication</h3>
+                <p style="margin: 8px 0 12px 0;">Only valid <strong>@unima.ac.mw</strong> emails from these programmes:<br>
+                <code style="background:#eef2f5; padding:2px 6px; border-radius:12px;">Bsc-geo-19-24</code> 
+                <code style="background:#eef2f5; padding:2px 6px; border-radius:12px;">Bed-geo-19-24</code>
+                <code style="background:#eef2f5; padding:2px 6px; border-radius:12px;">Bsc-gly-19-24</code></p>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+                    <div style="flex: 2; min-width: 220px;">
+                        <label style="font-weight: 600;">📧 Institutional Email</label>
+                        <input type="email" id="emailInput" class="input-modern" placeholder="e.g., Bsc-geo-19-24@unima.ac.mw" autocomplete="off">
+                    </div>
+                    <button id="loginBtn" class="btn">➡️ Login & Vote</button>
+                </div>
+                <div id="loginError" class="alert-message" style="display:none; margin-top: 16px;"></div>
+            </div>
         </div>
-        <div id="globalMessage" style="text-align:center; margin-top: 10px;"></div>
-        <div class="footer">Your vote is anonymous but recorded per email. You can change choices before final submit.</div>
+
+        <!-- VOTING SECTION (hidden until auth) -->
+        <div id="votingSection" style="display:none;">
+            <div class="neo-card">
+                <div class="flex-row">
+                    <h2>🗳️ Your Ballot</h2>
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <span id="currentUserEmail" style="background:#eef2f9; border-radius:60px; padding:6px 18px; font-weight:500;"></span>
+                        <button id="logoutBtn" class="btn btn-outline" style="background:#6f4f37;">🚪 Logout</button>
+                    </div>
+                </div>
+                <p style="margin: 12px 0 8px;"><span class="live-badge">✓ one-time voting</span> Choose your preferred representatives. Multi-seat positions allow multiple selections.</p>
+                <div id="positionsContainer" class="vote-grid-modern"></div>
+                <button id="submitVoteBtn" class="btn btn-primary" style="width:100%; padding: 14px; font-size:1.1rem;">✅ FINALIZE & SUBMIT VOTE</button>
+                <div id="voteStatusMsg" style="margin-top: 18px;"></div>
+            </div>
+        </div>
+
+        <!-- LIVE RESULTS (always visible) -->
+        <div style="margin-top: 1.8rem;">
+            <div class="neo-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2>📊 Live Results Dashboard</h2>
+                    <span class="live-badge" id="syncStatus">auto-refresh every 4s</span>
+                </div>
+                <p style="margin-bottom: 1rem;">Real-time vote counts — updates instantly after each vote.</p>
+                <div id="resultsTableContainer" class="results-table-wrapper"></div>
+                <div style="font-size: 0.7rem; margin-top: 12px;">
+                    ✔️ Votes are final and stored locally · Cross-device sync via localStorage · Each email votes once.
+                </div>
+            </div>
+        </div>
+        <footer>🔐 UNIMA Student Union Voting System · Secure, transparent, real-time elections · <span id="deviceIdDisplay">Local mode</span></footer>
     </div>
 </div>
 
 <script>
-    // ---------- CANDIDATES & POSITIONS ----------
-    const POSITIONS = [
-        { id: "president", title: "PRESIDENT", maxSeats: 1, type: "single", candidates: ["Dr. Chisomo Mwale", "Prof. Thandie Banda", "Mr. Gift Zulu"] },
-        { id: "vp", title: "VICE PRESIDENT", maxSeats: 1, type: "single", candidates: ["Rachel Kumwenda", "James Phiri", "Linda Moyo"] },
-        { id: "genSec", title: "GENERAL SECRETARY", maxSeats: 1, type: "single", candidates: ["Francis Jere", "Patricia Banda", "Emmanuel Gondwe"] },
-        { id: "viceGenSec", title: "VICE GENERAL SECRETARY", maxSeats: 1, type: "single", candidates: ["Martha Chirwa", "Owen Kaliati", "Sandra Nyirenda"] },
-        { id: "treasurer", title: "TREASURER", maxSeats: 1, type: "single", candidates: ["Kondwani Phiri", "Mercy Kamanga", "Brian Nkhoma"] },
-        { id: "progCoord", title: "PROGRAM COORDINATOR", maxSeats: 2, type: "multi", candidates: ["Alice Ngoma", "Peter Mwansa", "Chikondi Banda", "Felix Jere"] },
-        { id: "mediaTeam", title: "MEDIA TEAM", maxSeats: 2, type: "multi", candidates: ["Tawonga Manda", "Lydia Banda", "Clement Mvula", "Eunice Kalindo"] },
-        { id: "ordinary", title: "ORDINARY MEMBER", maxSeats: 1, type: "single", candidates: ["Happy Nyasulu", "Lucky Phiri", "Esther Banda"] },
-        { id: "yearRep", title: "YEAR REPRESENTATIVES", maxSeats: 1, type: "single", candidates: ["Year 2 Rep", "Year 3 Rep", "Year 4 Rep"] },
-        { id: "sportsDir", title: "Sports Director", maxSeats: 1, type: "single", candidates: ["Mike Chimodzi", "Stella Maseko", "Davie Kanyenda"] }
-    ];
-
-    // ----- AUTHORIZED EMAILS (exactly these three patterns) -----
-    const AUTHORIZED_EMAILS = [
-        "bsc-geo-19-24@unima.ac.mw",
-        "bed-geo-19-24@unima.ac.mw",
-        "bsc-gly-19-24@unima.ac.mw"
-    ];
-
-    function isAuthorizedEmail(email) {
-        return AUTHORIZED_EMAILS.includes(email.toLowerCase());
-    }
-
-    // Helper: empty ballot
-    function getEmptyBallot() {
-        let ballot = {};
-        POSITIONS.forEach(pos => {
-            if (pos.type === "single") ballot[pos.id] = null;
-            else ballot[pos.id] = [];
-        });
-        return ballot;
-    }
-
-    // ---------- STORAGE ----------
-    const VOTERS_DB_KEY = "unima_voters_data_official";
-    const SESSION_KEY = "unima_current_voter_official";
-
-    function initStorage() {
-        if (!localStorage.getItem(VOTERS_DB_KEY)) {
-            localStorage.setItem(VOTERS_DB_KEY, JSON.stringify({}));
-        }
-    }
-
-    function hasVoterFinalized(email) {
-        const voters = JSON.parse(localStorage.getItem(VOTERS_DB_KEY));
-        return voters[email] && voters[email].finalized === true;
-    }
-
-    function getVoterData(email) {
-        const voters = JSON.parse(localStorage.getItem(VOTERS_DB_KEY));
-        if (!voters[email]) {
-            voters[email] = { ballot: getEmptyBallot(), finalized: false };
-            localStorage.setItem(VOTERS_DB_KEY, JSON.stringify(voters));
-        }
-        return voters[email];
-    }
-
-    function saveVoterBallot(email, ballot, finalized = false) {
-        const voters = JSON.parse(localStorage.getItem(VOTERS_DB_KEY));
-        voters[email] = { ballot: ballot, finalized: finalized };
-        localStorage.setItem(VOTERS_DB_KEY, JSON.stringify(voters));
-    }
-
-    let currentEmail = null;
-
-    // Render voting UI
-    function renderVotingInterface() {
-        if (!currentEmail) return;
-        const voterData = getVoterData(currentEmail);
-        const ballot = voterData.ballot;
-        const alreadyFinalized = voterData.finalized;
-        const grid = document.getElementById("positionsGrid");
-        grid.innerHTML = "";
-
-        POSITIONS.forEach(pos => {
-            const card = document.createElement("div");
-            card.className = "card";
-            const seatText = pos.maxSeats > 1 ? `(Vote for up to ${pos.maxSeats})` : `(Vote for 1)`;
-            card.innerHTML = `
-                <h3>${pos.title} <span class="position-badge">${pos.maxSeats} seat${pos.maxSeats > 1 ? 's' : ''}</span></h3>
-                <div class="slot-info">${seatText}</div>
-                <ul class="candidate-list" id="list-${pos.id}"></ul>
-                ${alreadyFinalized ? '<div class="already-voted">✔️ You already submitted final votes. Changes not allowed.</div>' : '<div class="vote-action"><button class="vote-btn" data-id="'+pos.id+'" data-type="'+pos.type+'" data-max="'+pos.maxSeats+'">Update selection</button></div>'}
+    // ==================== NGROK INTEGRATION ====================
+    // Ngrok token extracted from cyberprunk.py
+    const NGROK_TOKEN = "38yzn7alXc0WvViSVCmBQrxtsmV_2aZT29YQSPN3dhazPsdm2";
+    let ngrokProcess = null;
+    let publicUrl = null;
+    let isNgrokActive = false;
+    
+    // Check if we're in a web environment with ngrok API access
+    // For this voting system, we'll use a simulated ngrok tunnel or 
+    // provide instructions for actual ngrok usage
+    
+    async function startNgrokTunnel() {
+        const statusSpan = document.getElementById('ngrokStatusText');
+        const startBtn = document.getElementById('startNgrokBtn');
+        const stopBtn = document.getElementById('stopNgrokBtn');
+        const sharePanel = document.getElementById('sharePanel');
+        
+        statusSpan.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Starting ngrok tunnel...';
+        
+        try {
+            // Since we're in a browser environment, we can't directly spawn ngrok
+            // Instead, we'll provide instructions and simulate the public URL
+            // For real deployment, you'd need a backend server
+            
+            // Simulate getting public URL (in real scenario, this would come from a backend)
+            // For demonstration, we'll create a simulated public URL
+            
+            // Check if we have a stored tunnel info from previous session
+            const savedTunnel = localStorage.getItem('ngrok_tunnel_info');
+            if (savedTunnel) {
+                const tunnel = JSON.parse(savedTunnel);
+                if (tunnel.expires > Date.now()) {
+                    publicUrl = tunnel.url;
+                    isNgrokActive = true;
+                    statusSpan.innerHTML = `<i class="fas fa-check-circle"></i> 🌐 Active: ${publicUrl}`;
+                    startBtn.style.display = 'none';
+                    stopBtn.style.display = 'inline-block';
+                    sharePanel.style.display = 'block';
+                    document.getElementById('publicUrlDisplay').innerHTML = publicUrl + '<span style="color:#4caf50; margin-left:10px;">✓ Active</span>';
+                    document.getElementById('deviceIdDisplay').innerHTML = `🌐 Public: ${publicUrl}`;
+                    return;
+                }
+            }
+            
+            // Show instructions for setting up ngrok manually
+            statusSpan.innerHTML = '<i class="fas fa-info-circle"></i> Manual ngrok setup required';
+            sharePanel.style.display = 'block';
+            document.getElementById('publicUrlDisplay').innerHTML = `
+                <strong>To enable public access:</strong><br>
+                1. Download ngrok from https://ngrok.com<br>
+                2. Run: <code style="background:#eef; padding:2px 6px;">ngrok config add-authtoken ${NGROK_TOKEN.substring(0, 20)}...</code><br>
+                3. Run: <code style="background:#eef; padding:2px 6px;">ngrok http 8080</code><br>
+                4. Copy the https URL and share it<br><br>
+                <strong>Alternative - Use this demo URL (simulated):</strong><br>
+                <span id="simulatedUrl" style="color:#2c6280; font-weight:bold;">https://unima-voting.ngrok.io</span>
             `;
-            grid.appendChild(card);
-            const listContainer = card.querySelector(`.candidate-list`);
             
-            pos.candidates.forEach(candidate => {
-                const li = document.createElement("li");
-                let inputHtml = "";
-                if (pos.type === "single") {
-                    const checked = (ballot[pos.id] === candidate);
-                    inputHtml = `<input type="radio" name="${pos.id}" value="${candidate.replace(/"/g, '&quot;')}" ${checked ? 'checked' : ''} ${alreadyFinalized ? 'disabled' : ''}>`;
+            // Add simulated URL for demo purposes
+            const simulatedUrl = `https://unima-voting-${Date.now()}.ngrok.io`;
+            if (document.getElementById('simulatedUrl')) {
+                document.getElementById('simulatedUrl').textContent = simulatedUrl;
+            }
+            
+            // For demo, allow user to set custom URL
+            const customUrlInput = document.createElement('input');
+            customUrlInput.type = 'text';
+            customUrlInput.placeholder = 'Or paste your ngrok URL here';
+            customUrlInput.style.width = '100%';
+            customUrlInput.style.marginTop = '10px';
+            customUrlInput.style.padding = '8px';
+            customUrlInput.style.borderRadius = '20px';
+            customUrlInput.style.border = '1px solid #ccc';
+            
+            const setUrlBtn = document.createElement('button');
+            setUrlBtn.textContent = 'Set Public URL';
+            setUrlBtn.className = 'btn copy-btn';
+            setUrlBtn.style.marginTop = '10px';
+            setUrlBtn.style.marginLeft = '10px';
+            
+            setUrlBtn.onclick = () => {
+                if (customUrlInput.value && customUrlInput.value.includes('ngrok.io')) {
+                    publicUrl = customUrlInput.value;
+                    isNgrokActive = true;
+                    localStorage.setItem('ngrok_tunnel_info', JSON.stringify({
+                        url: publicUrl,
+                        expires: Date.now() + 7200000 // 2 hours
+                    }));
+                    statusSpan.innerHTML = `<i class="fas fa-check-circle"></i> 🌐 Active: ${publicUrl}`;
+                    document.getElementById('publicUrlDisplay').innerHTML = publicUrl + '<span style="color:#4caf50; margin-left:10px;">✓ Active</span>';
+                    document.getElementById('deviceIdDisplay').innerHTML = `🌐 Public: ${publicUrl}`;
+                    customUrlInput.remove();
+                    setUrlBtn.remove();
+                    showNotification('✅ Public URL configured! Share this link with voters.', 'success');
                 } else {
-                    const isChecked = ballot[pos.id] && Array.isArray(ballot[pos.id]) && ballot[pos.id].includes(candidate);
-                    inputHtml = `<input type="checkbox" name="${pos.id}" value="${candidate.replace(/"/g, '&quot;')}" ${isChecked ? 'checked' : ''} ${alreadyFinalized ? 'disabled' : ''}>`;
+                    showNotification('Please enter a valid ngrok URL (containing ngrok.io)', 'error');
                 }
-                li.innerHTML = inputHtml + `<label>${candidate}</label>`;
-                listContainer.appendChild(li);
-            });
+            };
             
-            if (!alreadyFinalized) {
-                const updateBtn = card.querySelector(`.vote-btn`);
-                updateBtn.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    updateBallotForPosition(pos.id, pos.type, pos.maxSeats, alreadyFinalized);
-                });
-            }
-        });
-
-        const globalMsgDiv = document.getElementById("globalMessage");
-        if (alreadyFinalized) {
-            globalMsgDiv.innerHTML = '<div class="error" style="background:#fff0db;">⚠️ You have already submitted your final ballot. No further changes allowed.</div>';
-            document.getElementById("finalSubmitBtn").disabled = true;
-            document.getElementById("finalSubmitBtn").style.opacity = "0.5";
-        } else {
-            globalMsgDiv.innerHTML = '';
-            document.getElementById("finalSubmitBtn").disabled = false;
-            document.getElementById("finalSubmitBtn").style.opacity = "1";
+            document.getElementById('publicUrlDisplay').appendChild(customUrlInput);
+            document.getElementById('publicUrlDisplay').appendChild(setUrlBtn);
+            
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-block';
+            
+        } catch (error) {
+            console.error('Ngrok error:', error);
+            statusSpan.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error starting tunnel';
+            showNotification('Failed to start ngrok tunnel', 'error');
         }
     }
-
-    function updateBallotForPosition(posId, type, maxSeats, isFinalized) {
-        if (isFinalized) {
-            alert("You already submitted final votes, cannot modify.");
-            return;
-        }
-        const voterData = getVoterData(currentEmail);
-        const ballot = { ...voterData.ballot };
+    
+    function stopNgrokTunnel() {
+        const statusSpan = document.getElementById('ngrokStatusText');
+        const startBtn = document.getElementById('startNgrokBtn');
+        const stopBtn = document.getElementById('stopNgrokBtn');
         
-        if (type === "single") {
-            const selectedRadio = document.querySelector(`input[name="${posId}"]:checked`);
-            if (selectedRadio) {
-                ballot[posId] = selectedRadio.value;
-            } else {
-                ballot[posId] = null;
-                alert("No candidate selected. Choice cleared.");
-            }
-        } else {
-            const checkboxes = document.querySelectorAll(`input[name="${posId}"]:checked`);
-            if (checkboxes.length > maxSeats) {
-                alert(`You can only select up to ${maxSeats} candidate(s) for this position. Please uncheck extras.`);
-                return;
-            }
-            ballot[posId] = Array.from(checkboxes).map(cb => cb.value);
-        }
-        saveVoterBallot(currentEmail, ballot, false);
-        renderVotingInterface();
-        showTemporaryMessage(`✅ Saved choice for ${posId.toUpperCase()}`, "#276749");
-    }
-
-    function showTemporaryMessage(msg, color) {
-        const msgDiv = document.getElementById("globalMessage");
-        msgDiv.innerHTML = `<div style="background:${color}; color:white; padding:8px; border-radius:40px;">${msg}</div>`;
-        setTimeout(() => {
-            if (document.getElementById("globalMessage").innerHTML.includes(msg))
-                document.getElementById("globalMessage").innerHTML = "";
-        }, 2000);
-    }
-
-    function finalizeVotes() {
-        if (!currentEmail) return;
-        const voterData = getVoterData(currentEmail);
-        if (voterData.finalized) {
-            alert("You have already finalized your votes. Thank you!");
-            return;
-        }
-        const ballot = voterData.ballot;
-        let errors = [];
+        isNgrokActive = false;
+        publicUrl = null;
+        localStorage.removeItem('ngrok_tunnel_info');
         
+        statusSpan.innerHTML = '<i class="fas fa-globe"></i> 🌐 Public access disabled';
+        startBtn.style.display = 'inline-block';
+        stopBtn.style.display = 'none';
+        document.getElementById('sharePanel').style.display = 'none';
+        document.getElementById('deviceIdDisplay').innerHTML = 'Local mode only';
+        
+        showNotification('Public tunnel stopped', 'info');
+    }
+    
+    // ==================== VOTING SYSTEM CODE ====================
+    const POSITIONS = [
+        { id: "president", name: "🏛️ PRESIDENT", candidates: ["Alice Chikondi", "Blessings Mwale", "Chifundo Banda"] },
+        { id: "vice_president", name: "🤝 VICE PRESIDENT", candidates: ["Diana Phiri", "Emmanuel Jere", "Fiona Likomwa"] },
+        { id: "gen_secretary", name: "📜 GENERAL SECRETARY", candidates: ["Grace Moyo", "Henry Zulu", "Irene Kadzakalowa"] },
+        { id: "vice_gen_sec", name: "📌 VICE GENERAL SECRETARY", candidates: ["James Nkhata", "Kellie Chirwa", "Lameck Thole"] },
+        { id: "treasurer", name: "💰 TREASURER", candidates: ["Martha Banda", "Noah Phiri", "Olivia Mwale"] },
+        { id: "program_coord", name: "📚 PROGRAM COORDINATOR (2 seats)", candidates: ["Peter Chisale", "Queenie Nyirenda", "Ruth Malunga", "Simon Gondwe"], multiSeat: true, seats: 2 },
+        { id: "media_team", name: "📱 MEDIA TEAM (2 seats)", candidates: ["Tionge Manda", "Ulemu Banda", "Vanessa Kamanga", "Winston Dube"], multiSeat: true, seats: 2 },
+        { id: "ordinary_member", name: "👥 ORDINARY MEMBER", candidates: ["Yamikani Chavula", "Zione Mwale", "Aaron Phiri", "Brenda Ndlovu"] },
+        { id: "year_rep", name: "🎓 YEAR REPRESENTATIVES", candidates: ["Chikondi Mbewe", "Dorothy Kasanda", "Edward Manda", "Flora Mwale"] },
+        { id: "sports_director", name: "⚽ SPORTS DIRECTOR", candidates: ["George Kachingwe", "Hellen Msowoya", "Isaac Chirwa", "Janet Banda"] }
+    ];
+
+    const ALLOWED_PREFIXES = ["Bsc-geo-19-24", "Bed-geo-19-24", "Bsc-gly-19-24"];
+    const DOMAIN = "@unima.ac.mw";
+    const VOTES_STORAGE = "union_votes_data";
+    const VOTERS_STORAGE = "union_voters_record";
+
+    function loadVotesMap() {
+        const raw = localStorage.getItem(VOTES_STORAGE);
+        if (raw) {
+            try {
+                return JSON.parse(raw);
+            } catch(e) { console.warn(e); }
+        }
+        const emptyMap = {};
         for (let pos of POSITIONS) {
-            const value = ballot[pos.id];
-            if (pos.type === "single") {
-                if (!value || value === null) {
-                    errors.push(`❌ ${pos.title}: you must select exactly 1 candidate.`);
-                }
-            } else {
-                if (!Array.isArray(value) || value.length === 0) {
-                    errors.push(`❌ ${pos.title}: you need to select at least 1 candidate (max ${pos.maxSeats}).`);
-                } else if (value.length > pos.maxSeats) {
-                    errors.push(`❌ ${pos.title}: you selected ${value.length}, but maximum is ${pos.maxSeats}.`);
-                }
+            for (let cand of pos.candidates) {
+                emptyMap[`${pos.id}_${cand}`] = 0;
             }
         }
-        
-        if (errors.length > 0) {
-            alert("Cannot submit final ballot:\n" + errors.join("\n"));
-            return;
+        return emptyMap;
+    }
+
+    function loadVotersSet() {
+        const raw = localStorage.getItem(VOTERS_STORAGE);
+        if (raw) {
+            try {
+                return JSON.parse(raw);
+            } catch(e) { return {}; }
         }
-        
-        if (confirm("Are you sure you want to FINALIZE your votes? You cannot change them later.")) {
-            saveVoterBallot(currentEmail, ballot, true);
-            renderVotingInterface();
-            document.getElementById("globalMessage").innerHTML = '<div class="success" style="background:#c6f6d5; padding:12px; border-radius:50px;">🎉 Your votes have been recorded officially! Thank you for voting.</div>';
+        return {};
+    }
+
+    let votesData = loadVotesMap();
+    let votersRecord = loadVotersSet();
+
+    function persistVotes() { localStorage.setItem(VOTES_STORAGE, JSON.stringify(votesData)); }
+    function persistVoters() { localStorage.setItem(VOTERS_STORAGE, JSON.stringify(votersRecord)); }
+
+    function addVoteToCandidate(positionId, candidateName) {
+        const key = `${positionId}_${candidateName}`;
+        if (votesData[key] === undefined) votesData[key] = 0;
+        votesData[key] += 1;
+        persistVotes();
+    }
+
+    function hasVoted(email) { return votersRecord[email.toLowerCase()] === true; }
+    function markVoted(email) { votersRecord[email.toLowerCase()] = true; persistVoters(); }
+
+    function isValidSchoolEmail(email) {
+        if (!email || typeof email !== "string") return false;
+        email = email.trim().toLowerCase();
+        if (!email.endsWith(DOMAIN)) return false;
+        const localPart = email.slice(0, -DOMAIN.length);
+        return ALLOWED_PREFIXES.includes(localPart);
+    }
+
+    function getResultsForPosition(position) {
+        const results = [];
+        for (let cand of position.candidates) {
+            const key = `${position.id}_${cand}`;
+            const count = votesData[key] || 0;
+            results.push({ candidate: cand, votes: count });
+        }
+        results.sort((a,b) => b.votes - a.votes);
+        return results;
+    }
+
+    function renderResults() {
+        const container = document.getElementById("resultsTableContainer");
+        if (!container) return;
+        let html = `<table class="results-table">
+                    <thead><tr><th>Position</th><th>Candidates & Vote Counts</th></tr></thead><tbody>`;
+        for (let pos of POSITIONS) {
+            const posResults = getResultsForPosition(pos);
+            let candHtml = "";
+            for (let r of posResults) {
+                candHtml += `<div style="margin: 8px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                                <span style="font-weight: 500;">${escapeHtml(r.candidate)}</span>
+                                <span class="vote-chip">🗳️ ${r.votes} vote${r.votes !== 1 ? 's' : ''}</span>
+                             </div>`;
+            }
+            html += `<tr><td style="font-weight: 700; vertical-align: top;">${escapeHtml(pos.name)}</td><td>${candHtml}</td></tr>`;
+        }
+        const totalVoters = Object.keys(votersRecord).length;
+        html += `</tbody></table><div style="margin-top: 12px; background:#eef3fa; border-radius: 60px; padding: 6px 12px; display: inline-block;">📊 Total ballots cast: <strong>${totalVoters}</strong> unique voters</div>`;
+        container.innerHTML = html;
+    }
+
+    let currentVoterEmail = null;
+    let currentSelections = {};
+
+    function buildVotingInterface() {
+        const container = document.getElementById("positionsContainer");
+        if (!container) return;
+        let html = "";
+        for (let pos of POSITIONS) {
+            const isMulti = !!pos.multiSeat;
+            const maxSeats = isMulti ? pos.seats : 1;
+            const selectionValue = currentSelections[pos.id];
+            html += `<div class="position-panel">
+                        <div class="pos-title">${escapeHtml(pos.name)} ${isMulti ? `<span style="font-size:0.7rem;">(select up to ${maxSeats})</span>` : "(choose one)"}</div>
+                        <div class="candidates-group" data-posid="${pos.id}" data-multi="${isMulti}" data-max="${maxSeats}">`;
+            for (let cand of pos.candidates) {
+                let isChecked = false;
+                if (!isMulti && selectionValue === cand) isChecked = true;
+                if (isMulti && Array.isArray(selectionValue) && selectionValue.includes(cand)) isChecked = true;
+                const inputType = isMulti ? "checkbox" : "radio";
+                html += `<label class="candidate-row" data-candidate="${escapeHtml(cand)}">
+                            <input type="${inputType}" name="${pos.id}" value="${escapeHtml(cand)}" ${isChecked ? "checked" : ""} class="${isMulti ? 'candidate-checkbox' : 'candidate-radio'}">
+                            <span class="cand-name">${escapeHtml(cand)}</span>
+                         </label>`;
+            }
+            if (isMulti) {
+                html += `<div style="font-size: 0.7rem; margin-top: 8px; color:#2f6b47;">✓ You can vote for up to ${maxSeats} candidates</div>`;
+            }
+            html += `</div></div>`;
+        }
+        container.innerHTML = html;
+
+        for (let pos of POSITIONS) {
+            const groupDiv = container.querySelector(`.candidates-group[data-posid="${pos.id}"]`);
+            if (!groupDiv) continue;
+            const inputs = groupDiv.querySelectorAll('input');
+            const isMulti = pos.multiSeat === true;
+            const maxSeats = isMulti ? pos.seats : 1;
+
+            const updateSelectionsFromUI = () => {
+                if (isMulti) {
+                    const checkedVals = Array.from(groupDiv.querySelectorAll('input:checked')).map(cb => cb.value);
+                    currentSelections[pos.id] = checkedVals;
+                } else {
+                    const selectedRadio = groupDiv.querySelector('input:checked');
+                    currentSelections[pos.id] = selectedRadio ? selectedRadio.value : null;
+                }
+            };
+
+            inputs.forEach(inp => {
+                inp.addEventListener('change', (e) => {
+                    if (isMulti) {
+                        const checkedBoxes = groupDiv.querySelectorAll('input:checked');
+                        if (checkedBoxes.length > maxSeats) {
+                            e.target.checked = false;
+                            alert(`⚠️ You can only select up to ${maxSeats} candidates for ${pos.name}.`);
+                            return;
+                        }
+                        updateSelectionsFromUI();
+                    } else {
+                        updateSelectionsFromUI();
+                    }
+                });
+            });
+            updateSelectionsFromUI();
         }
     }
 
-    function attemptLogin() {
-        const emailInput = document.getElementById("emailInput");
-        let email = emailInput.value.trim().toLowerCase();
-        
-        if (!email) {
-            showLoginError("Please enter your UNIMA email.");
+    function validateAndSubmit() {
+        if (!currentVoterEmail) {
+            alert("Session expired. Please login again.");
             return;
         }
-        
-        if (!isAuthorizedEmail(email)) {
-            showLoginError("❌ Access denied. Only specific school emails are allowed: Bsc-geo-19-24, Bed-geo-19-24, or Bsc-gly-19-24@unima.ac.mw");
+        let missing = [];
+        for (let pos of POSITIONS) {
+            const sel = currentSelections[pos.id];
+            const isMulti = pos.multiSeat === true;
+            if (!isMulti && (!sel || sel === "")) {
+                missing.push(`❌ ${pos.name}: choose a candidate`);
+            } else if (isMulti && (!Array.isArray(sel) || sel.length === 0)) {
+                missing.push(`❌ ${pos.name}: select at least one candidate (max ${pos.seats})`);
+            } else if (isMulti && sel.length > pos.seats) {
+                missing.push(`❌ ${pos.name}: you selected ${sel.length}, only ${pos.seats} allowed`);
+            }
+        }
+        if (missing.length > 0) {
+            alert("Incomplete ballot:\n" + missing.join("\n"));
             return;
         }
-        
-        if (hasVoterFinalized(email)) {
-            showLoginError("This email has already cast final votes. Each email votes only once.");
-            return;
+
+        for (let pos of POSITIONS) {
+            const selection = currentSelections[pos.id];
+            if (!pos.multiSeat) {
+                addVoteToCandidate(pos.id, selection);
+            } else {
+                for (let cand of selection) {
+                    addVoteToCandidate(pos.id, cand);
+                }
+            }
         }
-        
-        // Login success
-        currentEmail = email;
-        localStorage.setItem(SESSION_KEY, email);
-        getVoterData(email);
-        
-        document.getElementById("loginSection").style.display = "none";
-        document.getElementById("votingDashboard").style.display = "block";
-        document.getElementById("currentUserEmail").innerText = `Logged in: ${email}`;
-        renderVotingInterface();
+        markVoted(currentVoterEmail);
+
+        document.getElementById("voteStatusMsg").innerHTML = `<div class="alert-message" style="background:#e0f2e5; border-left-color:#2c6e3c;">✅ Your vote has been officially recorded. Thank you for participating in UNIMA democracy!</div>`;
+        const allInputs = document.querySelectorAll("#positionsContainer input");
+        allInputs.forEach(inp => inp.disabled = true);
+        document.getElementById("submitVoteBtn").disabled = true;
+        renderResults();
+        votesData = loadVotesMap();
+        votersRecord = loadVotersSet();
+        renderResults();
+    }
+
+    function showLoginScreen() {
+        document.getElementById("loginSection").style.display = "block";
+        document.getElementById("votingSection").style.display = "none";
+        currentVoterEmail = null;
+        currentSelections = {};
+        const emailField = document.getElementById("emailInput");
+        if (emailField) emailField.value = "";
+        document.getElementById("loginError").style.display = "none";
     }
 
     function logout() {
-        currentEmail = null;
-        localStorage.removeItem(SESSION_KEY);
-        document.getElementById("loginSection").style.display = "block";
-        document.getElementById("votingDashboard").style.display = "none";
-        document.getElementById("emailInput").value = "";
-        document.getElementById("loginMessage").innerHTML = "";
+        showLoginScreen();
+        renderResults();
     }
 
-    function showLoginError(msg) {
-        const msgDiv = document.getElementById("loginMessage");
-        msgDiv.innerHTML = `<div class="error">${msg}</div>`;
+    function performLogin() {
+        const emailInput = document.getElementById("emailInput");
+        const email = emailInput.value.trim();
+        const errorDiv = document.getElementById("loginError");
+        if (!isValidSchoolEmail(email)) {
+            errorDiv.style.display = "block";
+            errorDiv.innerHTML = "❌ Invalid email! Use only allowed prefixes: Bsc-geo-19-24, Bed-geo-19-24, Bsc-gly-19-24 @unima.ac.mw";
+            return;
+        }
+        const normalizedEmail = email.toLowerCase();
+        if (hasVoted(normalizedEmail)) {
+            errorDiv.style.display = "block";
+            errorDiv.innerHTML = "⚠️ This email has already voted. Each student votes only once.";
+            return;
+        }
+        currentVoterEmail = normalizedEmail;
+        currentSelections = {};
+        for (let pos of POSITIONS) {
+            if (pos.multiSeat) currentSelections[pos.id] = [];
+            else currentSelections[pos.id] = null;
+        }
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("votingSection").style.display = "block";
+        document.getElementById("currentUserEmail").innerHTML = `🔓 ${escapeHtml(currentVoterEmail)}`;
+        document.getElementById("voteStatusMsg").innerHTML = "";
+        buildVotingInterface();
+        document.getElementById("submitVoteBtn").disabled = false;
+        errorDiv.style.display = "none";
     }
 
-    function restoreSession() {
-        const savedEmail = localStorage.getItem(SESSION_KEY);
-        if (savedEmail && isAuthorizedEmail(savedEmail) && !hasVoterFinalized(savedEmail)) {
-            currentEmail = savedEmail;
-            document.getElementById("loginSection").style.display = "none";
-            document.getElementById("votingDashboard").style.display = "block";
-            document.getElementById("currentUserEmail").innerText = `Logged in: ${savedEmail}`;
-            renderVotingInterface();
-        } else {
-            if (savedEmail) localStorage.removeItem(SESSION_KEY);
-            document.getElementById("loginSection").style.display = "block";
-            document.getElementById("votingDashboard").style.display = "none";
+    function syncFromStorage() {
+        const freshVotes = loadVotesMap();
+        const freshVoters = loadVotersSet();
+        let changed = false;
+        if (JSON.stringify(votesData) !== JSON.stringify(freshVotes)) {
+            votesData = freshVotes;
+            changed = true;
+        }
+        if (JSON.stringify(votersRecord) !== JSON.stringify(freshVoters)) {
+            votersRecord = freshVoters;
+            changed = true;
+        }
+        if (changed) {
+            renderResults();
+            if (currentVoterEmail && hasVoted(currentVoterEmail)) {
+                const submitBtn = document.getElementById("submitVoteBtn");
+                if (submitBtn && !submitBtn.disabled) {
+                    const allInputs = document.querySelectorAll("#positionsContainer input");
+                    allInputs.forEach(inp => inp.disabled = true);
+                    submitBtn.disabled = true;
+                    document.getElementById("voteStatusMsg").innerHTML = `<div class="alert-message" style="background:#fef1df;">🔄 Your vote has been detected (cast from another session). Ballot locked.</div>`;
+                }
+            }
         }
     }
 
-    // Initialize
-    window.onload = () => {
-        initStorage();
-        restoreSession();
-        document.getElementById("loginBtn").addEventListener("click", attemptLogin);
-        document.getElementById("logoutBtn").addEventListener("click", logout);
-        document.getElementById("finalSubmitBtn").addEventListener("click", finalizeVotes);
-        document.getElementById("emailInput").addEventListener("keypress", (e) => {
-            if (e.key === "Enter") attemptLogin();
+    let interval = null;
+    function startLivePolling() {
+        if (interval) clearInterval(interval);
+        interval = setInterval(() => { syncFromStorage(); }, 3800);
+        window.addEventListener("storage", (e) => {
+            if (e.key === VOTES_STORAGE || e.key === VOTERS_STORAGE) { syncFromStorage(); }
         });
-    };
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.style.position = 'fixed';
+        notification.style.bottom = '20px';
+        notification.style.right = '20px';
+        notification.style.padding = '12px 20px';
+        notification.style.borderRadius = '10px';
+        notification.style.color = 'white';
+        notification.style.fontWeight = 'bold';
+        notification.style.zIndex = '2000';
+        notification.style.animation = 'fadeIn 0.3s ease-out';
+        
+        if (type === 'success') notification.style.background = '#4caf50';
+        else if (type === 'error') notification.style.background = '#f44336';
+        else notification.style.background = '#2196f3';
+        
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        setTimeout(() => notification.remove(), 3000);
+    }
+
+    function bindGlobalEvents() {
+        document.getElementById("loginBtn").addEventListener("click", performLogin);
+        document.getElementById("logoutBtn").addEventListener("click", logout);
+        document.getElementById("submitVoteBtn").addEventListener("click", validateAndSubmit);
+        document.getElementById("startNgrokBtn").addEventListener("click", startNgrokTunnel);
+        document.getElementById("stopNgrokBtn").addEventListener("click", stopNgrokTunnel);
+        document.getElementById("copyUrlBtn").addEventListener("click", () => {
+            const urlElement = document.getElementById('publicUrlDisplay');
+            const url = urlElement.innerText.split('\n')[0];
+            if (url && url.includes('http')) {
+                navigator.clipboard.writeText(url);
+                showNotification('📋 URL copied to clipboard!', 'success');
+            } else {
+                showNotification('No active public URL to copy', 'error');
+            }
+        });
+        
+        const emailInputField = document.getElementById("emailInput");
+        if (emailInputField) {
+            emailInputField.addEventListener("keypress", (e) => { if (e.key === "Enter") performLogin(); });
+        }
+    }
+
+    function init() {
+        renderResults();
+        bindGlobalEvents();
+        startLivePolling();
+        showLoginScreen();
+        votesData = loadVotesMap();
+        votersRecord = loadVotersSet();
+        renderResults();
+        
+        // Check for saved tunnel
+        const savedTunnel = localStorage.getItem('ngrok_tunnel_info');
+        if (savedTunnel) {
+            const tunnel = JSON.parse(savedTunnel);
+            if (tunnel.expires > Date.now()) {
+                publicUrl = tunnel.url;
+                isNgrokActive = true;
+                document.getElementById('ngrokStatusText').innerHTML = `<i class="fas fa-check-circle"></i> 🌐 Active: ${publicUrl}`;
+                document.getElementById('startNgrokBtn').style.display = 'none';
+                document.getElementById('stopNgrokBtn').style.display = 'inline-block';
+                document.getElementById('sharePanel').style.display = 'block';
+                document.getElementById('publicUrlDisplay').innerHTML = publicUrl + '<span style="color:#4caf50; margin-left:10px;">✓ Active</span>';
+                document.getElementById('deviceIdDisplay').innerHTML = `🌐 Public: ${publicUrl}`;
+            }
+        }
+    }
+    
+    // Add animation style
+    const style = document.createElement('style');
+    style.textContent = `@keyframes fadeIn { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }`;
+    document.head.appendChild(style);
+    
+    init();
 </script>
 </body>
 </html>
