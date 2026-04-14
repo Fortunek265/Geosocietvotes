@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>UNIMA Voting System | Official Election</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #e9f0fc 0%, #cbdbe9 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .login-card, .voting-dashboard {
+            background: rgba(255,255,255,0.96);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .login-card {
+            max-width: 550px;
+            margin: 80px auto;
+            text-align: center;
+        }
+        h1 {
+            font-size: 1.9rem;
+            color: #0b2b44;
+            margin-bottom: 0.5rem;
+        }
+        .sub {
+            color: #2c5282;
+            margin-bottom: 2rem;
+            border-left: 4px solid #2b6cb0;
+            padding-left: 12px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .allowed-emails {
+            background: #f0f9ff;
+            padding: 12px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: left;
+            font-size: 0.85rem;
+            color: #1e4a76;
+        }
+        .allowed-emails strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+        .allowed-emails code {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 8px;
+            margin: 3px;
+            font-size: 0.8rem;
+        }
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            border: 2px solid #cbd5e0;
+            border-radius: 60px;
+            outline: none;
+            transition: 0.2s;
+            margin-bottom: 20px;
+        }
+        input:focus {
+            border-color: #2b6cb0;
+            box-shadow: 0 0 0 3px rgba(43,108,176,0.2);
+        }
+        button {
+            background: #1e4a76;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+        }
+        button:hover {
+            background: #0f3b5c;
+            transform: scale(0.98);
+        }
+        .error {
+            color: #c53030;
+            background: #fff5f5;
+            padding: 10px;
+            border-radius: 30px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .success {
+            color: #276749;
+            background: #f0fff4;
+            padding: 10px;
+            border-radius: 30px;
+        }
+        .voting-dashboard {
+            display: none;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #cbd5e0;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        .user-badge {
+            background: #edf2f7;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .logout-btn {
+            background: #4a5568;
+            width: auto;
+            padding: 8px 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            padding: 1.2rem 1.5rem 1.5rem;
+            transition: 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+        .card h3 {
+            font-size: 1.4rem;
+            color: #0b2b44;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .position-badge {
+            font-size: 0.7rem;
+            background: #bee3f8;
+            padding: 4px 10px;
+            border-radius: 50px;
+            color: #2c5282;
+        }
+        .slot-info {
+            font-size: 0.8rem;
+            color: #2c5282;
+            margin-bottom: 18px;
+            font-style: italic;
+        }
+        .candidate-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+        .candidate-list li {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 8px;
+            border-radius: 60px;
+            background: #f9fafb;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: #1e4a76;
+        }
+        label {
+            font-weight: 500;
+            font-size: 1rem;
+            flex: 1;
+        }
+        .vote-action {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .vote-btn {
+            width: auto;
+            background: #2b6cb0;
+            padding: 8px 24px;
+            font-size: 0.9rem;
+        }
+        .already-voted {
+            background: #e2e8f0;
+            color: #2d3748;
+            padding: 8px;
+            border-radius: 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 12px;
+        }
+        .submit-final {
+            margin: 40px 0 20px;
+            text-align: center;
+        }
+        .final-submit {
+            background: #2f855a;
+            padding: 14px 32px;
+            font-size: 1.2rem;
+            width: auto;
+            border-radius: 60px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #4a5568;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            .grid { grid-template-columns: 1fr; }
+            .login-card { margin: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- LOGIN SECTION -->
+    <div id="loginSection" class="login-card">
+        <h1>🗳️ UNIMA Voting System</h1>
+        <div class="sub">Official Election Platform • Only authorized school emails</div>
+        
+        <div class="allowed-emails">
+            <strong>✅ Authorized emails only:</strong>
+            <code>Bsc-geo-19-24@unima.ac.mw</code>
+            <code>Bed-geo-19-24@unima.ac.mw</code>
+            <code>Bsc-gly-19-24@unima.ac.mw</code>
+        </div>
+        
+        <input type="email" id="emailInput" placeholder="e.g., Bsc-geo-19-24@unima.ac.mw" autocomplete="off">
+        <button id="loginBtn">Login to Vote</button>
+        <div id="loginMessage"></div>
+        <div style="margin-top: 25px; font-size: 12px; color:#4a5568;">
+            ⚠️ Each authorized email can vote only once.<br>
+            🔒 Your vote is securely recorded in this session.
+        </div>
+    </div>
+
+    <!-- VOTING DASHBOARD -->
+    <div id="votingDashboard" class="voting-dashboard">
+        <div class="header">
+            <div>
+                <h2>🗳️ Cast Your Vote</h2>
+                <div class="user-badge" id="currentUserEmail"></div>
+            </div>
+            <button id="logoutBtn" class="logout-btn">← Logout</button>
+        </div>
+
+        <div id="positionsGrid" class="grid"></div>
+
+        <div class="submit-final">
+            <button id="finalSubmitBtn" class="final-submit">✅ SUBMIT ALL VOTES (FINAL)</button>
+        </div>
+        <div id="globalMessage" style="text-align:center; margin-top: 10px;"></div>
+        <div class="footer">Your vote is anonymous but recorded per email. You can change choices before final submit.</div>
+    </div>
+</div>
+
+<script>
+    // ---------- CANDIDATES & POSITIONS ----------
+    const POSITIONS = [
+        { id: "president", title: "PRESIDENT", maxSeats: 1, type: "single", candidates: ["Dr. Chisomo Mwale", "Prof. Thandie Banda", "Mr. Gift Zulu"] },
+        { id: "vp", title: "VICE PRESIDENT", maxSeats: 1, type: "single", candidates: ["Rachel Kumwenda", "James Phiri", "Linda Moyo"] },
+        { id: "genSec", title: "GENERAL SECRETARY", maxSeats: 1, type: "single", candidates: ["Francis Jere", "Patricia Banda", "Emmanuel Gondwe"] },
+        { id: "viceGenSec", title: "VICE GENERAL SECRETARY", maxSeats: 1, type: "single", candidates: ["Martha Chirwa", "Owen Kaliati", "Sandra Nyirenda"] },
+        { id: "treasurer", title: "TREASURER", maxSeats: 1, type: "single", candidates: ["Kondwani Phiri", "Mercy Kamanga", "Brian Nkhoma"] },
+        { id: "progCoord", title: "PROGRAM COORDINATOR", maxSeats: 2, type: "multi", candidates: ["Alice Ngoma", "Peter Mwansa", "Chikondi Banda", "Felix Jere"] },
+        { id: "mediaTeam", title: "MEDIA TEAM", maxSeats: 2, type: "multi", candidates: ["Tawonga Manda", "Lydia Banda", "Clement Mvula", "Eunice Kalindo"] },
+        { id: "ordinary", title: "ORDINARY MEMBER", maxSeats: 1, type: "single", candidates: ["Happy Nyasulu", "Lucky Phiri", "Esther Banda"] },
+        { id: "yearRep", title: "YEAR REPRESENTATIVES", maxSeats: 1, type: "single", candidates: ["Year 2 Rep", "Year 3 Rep", "Year 4 Rep"] },
+        { id: "sportsDir", title: "Sports Director", maxSeats: 1, type: "single", candidates: ["Mike Chimodzi", "Stella Maseko", "Davie Kanyenda"] }
+    ];
+
+    // ----- AUTHORIZED EMAILS (exactly these three patterns) -----
+    const AUTHORIZED_EMAILS = [
+        "bsc-geo-19-24@unima.ac.mw",
+        "bed-geo-19-24@unima.ac.mw",
+        "bsc-gly-19-24@unima.ac.mw"
+    ];
+
+    function isAuthorizedEmail(email) {
+        return AUTHORIZED_EMAILS.includes(email.toLowerCase());
+    }
+
+    // Helper: empty ballot
+    function getEmptyBallot() {
+        let ballot = {};
+        POSITIONS.forEach(pos => {
+            if (pos.type === "single") ballot[pos.id] = null;
+            else ballot[pos.id] = [];
+        });
+        return ballot;
+    }
+
+    // ---------- STORAGE ----------
+    const VOTERS_DB_KEY = "unima_voters_data_official";
+    const SESSION_KEY = "unima_current_voter_official";
+
+    function initStorage() {
+        if (!localStorage.getItem(VOTERS_DB_KEY)) {
+            localStorage.setItem(VOTERS_DB_KEY, JSON.stringify({}));
+        }
+    }
+
+    function hasVoterFinalized(email) {
+        const voters = JSON.parse(localStorage.getItem(VOTERS_DB_KEY));
+        return voters[email] && voters[email].finalized === true;
+    }
+
+    function getVoterData(email) {
+        const voters = JSON.parse(localStorage.getItem(VOTERS_DB_KEY));
+        if (!voters[email]) {
+            voters[email] = { ballot: getEmptyBallot(), finalized: false };
+            localStorage.setItem(VOTERS_DB_KEY, JSON.stringify(voters));
+        }
+        return voters[email];
+    }
+
+    function saveVoterBallot(email, ballot, finalized = false) {
+        const voters = JSON.parse(localStorage.getItem(VOTERS_DB_KEY));
+        voters[email] = { ballot: ballot, finalized: finalized };
+        localStorage.setItem(VOTERS_DB_KEY, JSON.stringify(voters));
+    }
+
+    let currentEmail = null;
+
+    // Render voting UI
+    function renderVotingInterface() {
+        if (!currentEmail) return;
+        const voterData = getVoterData(currentEmail);
+        const ballot = voterData.ballot;
+        const alreadyFinalized = voterData.finalized;
+        const grid = document.getElementById("positionsGrid");
+        grid.innerHTML = "";
+
+        POSITIONS.forEach(pos => {
+            const card = document.createElement("div");
+            card.className = "card";
+            const seatText = pos.maxSeats > 1 ? `(Vote for up to ${pos.maxSeats})` : `(Vote for 1)`;
+            card.innerHTML = `
+                <h3>${pos.title} <span class="position-badge">${pos.maxSeats} seat${pos.maxSeats > 1 ? 's' : ''}</span></h3>
+                <div class="slot-info">${seatText}</div>
+                <ul class="candidate-list" id="list-${pos.id}"></ul>
+                ${alreadyFinalized ? '<div class="already-voted">✔️ You already submitted final votes. Changes not allowed.</div>' : '<div class="vote-action"><button class="vote-btn" data-id="'+pos.id+'" data-type="'+pos.type+'" data-max="'+pos.maxSeats+'">Update selection</button></div>'}
+            `;
+            grid.appendChild(card);
+            const listContainer = card.querySelector(`.candidate-list`);
+            
+            pos.candidates.forEach(candidate => {
+                const li = document.createElement("li");
+                let inputHtml = "";
+                if (pos.type === "single") {
+                    const checked = (ballot[pos.id] === candidate);
+                    inputHtml = `<input type="radio" name="${pos.id}" value="${candidate.replace(/"/g, '&quot;')}" ${checked ? 'checked' : ''} ${alreadyFinalized ? 'disabled' : ''}>`;
+                } else {
+                    const isChecked = ballot[pos.id] && Array.isArray(ballot[pos.id]) && ballot[pos.id].includes(candidate);
+                    inputHtml = `<input type="checkbox" name="${pos.id}" value="${candidate.replace(/"/g, '&quot;')}" ${isChecked ? 'checked' : ''} ${alreadyFinalized ? 'disabled' : ''}>`;
+                }
+                li.innerHTML = inputHtml + `<label>${candidate}</label>`;
+                listContainer.appendChild(li);
+            });
+            
+            if (!alreadyFinalized) {
+                const updateBtn = card.querySelector(`.vote-btn`);
+                updateBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    updateBallotForPosition(pos.id, pos.type, pos.maxSeats, alreadyFinalized);
+                });
+            }
+        });
+
+        const globalMsgDiv = document.getElementById("globalMessage");
+        if (alreadyFinalized) {
+            globalMsgDiv.innerHTML = '<div class="error" style="background:#fff0db;">⚠️ You have already submitted your final ballot. No further changes allowed.</div>';
+            document.getElementById("finalSubmitBtn").disabled = true;
+            document.getElementById("finalSubmitBtn").style.opacity = "0.5";
+        } else {
+            globalMsgDiv.innerHTML = '';
+            document.getElementById("finalSubmitBtn").disabled = false;
+            document.getElementById("finalSubmitBtn").style.opacity = "1";
+        }
+    }
+
+    function updateBallotForPosition(posId, type, maxSeats, isFinalized) {
+        if (isFinalized) {
+            alert("You already submitted final votes, cannot modify.");
+            return;
+        }
+        const voterData = getVoterData(currentEmail);
+        const ballot = { ...voterData.ballot };
+        
+        if (type === "single") {
+            const selectedRadio = document.querySelector(`input[name="${posId}"]:checked`);
+            if (selectedRadio) {
+                ballot[posId] = selectedRadio.value;
+            } else {
+                ballot[posId] = null;
+                alert("No candidate selected. Choice cleared.");
+            }
+        } else {
+            const checkboxes = document.querySelectorAll(`input[name="${posId}"]:checked`);
+            if (checkboxes.length > maxSeats) {
+                alert(`You can only select up to ${maxSeats} candidate(s) for this position. Please uncheck extras.`);
+                return;
+            }
+            ballot[posId] = Array.from(checkboxes).map(cb => cb.value);
+        }
+        saveVoterBallot(currentEmail, ballot, false);
+        renderVotingInterface();
+        showTemporaryMessage(`✅ Saved choice for ${posId.toUpperCase()}`, "#276749");
+    }
+
+    function showTemporaryMessage(msg, color) {
+        const msgDiv = document.getElementById("globalMessage");
+        msgDiv.innerHTML = `<div style="background:${color}; color:white; padding:8px; border-radius:40px;">${msg}</div>`;
+        setTimeout(() => {
+            if (document.getElementById("globalMessage").innerHTML.includes(msg))
+                document.getElementById("globalMessage").innerHTML = "";
+        }, 2000);
+    }
+
+    function finalizeVotes() {
+        if (!currentEmail) return;
+        const voterData = getVoterData(currentEmail);
+        if (voterData.finalized) {
+            alert("You have already finalized your votes. Thank you!");
+            return;
+        }
+        const ballot = voterData.ballot;
+        let errors = [];
+        
+        for (let pos of POSITIONS) {
+            const value = ballot[pos.id];
+            if (pos.type === "single") {
+                if (!value || value === null) {
+                    errors.push(`❌ ${pos.title}: you must select exactly 1 candidate.`);
+                }
+            } else {
+                if (!Array.isArray(value) || value.length === 0) {
+                    errors.push(`❌ ${pos.title}: you need to select at least 1 candidate (max ${pos.maxSeats}).`);
+                } else if (value.length > pos.maxSeats) {
+                    errors.push(`❌ ${pos.title}: you selected ${value.length}, but maximum is ${pos.maxSeats}.`);
+                }
+            }
+        }
+        
+        if (errors.length > 0) {
+            alert("Cannot submit final ballot:\n" + errors.join("\n"));
+            return;
+        }
+        
+        if (confirm("Are you sure you want to FINALIZE your votes? You cannot change them later.")) {
+            saveVoterBallot(currentEmail, ballot, true);
+            renderVotingInterface();
+            document.getElementById("globalMessage").innerHTML = '<div class="success" style="background:#c6f6d5; padding:12px; border-radius:50px;">🎉 Your votes have been recorded officially! Thank you for voting.</div>';
+        }
+    }
+
+    function attemptLogin() {
+        const emailInput = document.getElementById("emailInput");
+        let email = emailInput.value.trim().toLowerCase();
+        
+        if (!email) {
+            showLoginError("Please enter your UNIMA email.");
+            return;
+        }
+        
+        if (!isAuthorizedEmail(email)) {
+            showLoginError("❌ Access denied. Only specific school emails are allowed: Bsc-geo-19-24, Bed-geo-19-24, or Bsc-gly-19-24@unima.ac.mw");
+            return;
+        }
+        
+        if (hasVoterFinalized(email)) {
+            showLoginError("This email has already cast final votes. Each email votes only once.");
+            return;
+        }
+        
+        // Login success
+        currentEmail = email;
+        localStorage.setItem(SESSION_KEY, email);
+        getVoterData(email);
+        
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("votingDashboard").style.display = "block";
+        document.getElementById("currentUserEmail").innerText = `Logged in: ${email}`;
+        renderVotingInterface();
+    }
+
+    function logout() {
+        currentEmail = null;
+        localStorage.removeItem(SESSION_KEY);
+        document.getElementById("loginSection").style.display = "block";
+        document.getElementById("votingDashboard").style.display = "none";
+        document.getElementById("emailInput").value = "";
+        document.getElementById("loginMessage").innerHTML = "";
+    }
+
+    function showLoginError(msg) {
+        const msgDiv = document.getElementById("loginMessage");
+        msgDiv.innerHTML = `<div class="error">${msg}</div>`;
+    }
+
+    function restoreSession() {
+        const savedEmail = localStorage.getItem(SESSION_KEY);
+        if (savedEmail && isAuthorizedEmail(savedEmail) && !hasVoterFinalized(savedEmail)) {
+            currentEmail = savedEmail;
+            document.getElementById("loginSection").style.display = "none";
+            document.getElementById("votingDashboard").style.display = "block";
+            document.getElementById("currentUserEmail").innerText = `Logged in: ${savedEmail}`;
+            renderVotingInterface();
+        } else {
+            if (savedEmail) localStorage.removeItem(SESSION_KEY);
+            document.getElementById("loginSection").style.display = "block";
+            document.getElementById("votingDashboard").style.display = "none";
+        }
+    }
+
+    // Initialize
+    window.onload = () => {
+        initStorage();
+        restoreSession();
+        document.getElementById("loginBtn").addEventListener("click", attemptLogin);
+        document.getElementById("logoutBtn").addEventListener("click", logout);
+        document.getElementById("finalSubmitBtn").addEventListener("click", finalizeVotes);
+        document.getElementById("emailInput").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") attemptLogin();
+        });
+    };
+</script>
+</body>
+</html>
